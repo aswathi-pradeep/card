@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" id="contactform">
+       <input type="text"name="user_name" placeholder="your name" required><br><br>
+       <input type="email" name="user_email" placeholder="your email" required><br><br>
+       <textarea name="message" placeholder="your message"></textarea><br><br>
+       <button type="submit">Send</button>
+    </form>
+    <p id="statusMsg"></p>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script> 
+
+
+    <script>
+      emailjs.init("OtVtskuY798pSteao");
+      document.getElementById('contactform').addEventListener("submit",function(e){
+        e.preventDefault(); 
+
+        emailjs.sendForm("service_sj2216h","template_pzdclig",this)
+        .then(()=>{
+            document.getElementById('statusMsg').textContent="message send successfully"
+             document.getElementById('statusMsg').style.color="green"
+        })
+        .catch(()=>{
+            document.getElementById('statusMsg').textContent="failed to send!try agrain"
+             document.getElementById('statusMsg').style.color="red"
+        })
+        emailjs.sendForm("service_sj2216h","template_qvfcwgt",this)
+        this.reset()
+      })
+    //   this key word is not working with arrow function
+    </script>
+</body>
+</html>
